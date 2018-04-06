@@ -127,12 +127,12 @@ It is assumed that InSite is properly installed and its command line tools are i
 
 ## Stage 1: Running the ray-tracing and traffic simulators
 
-To run the simulation, a config file is needed, an example is provided in the 5gm-rwi-simulation's "example_working" folder. Take a look at it and configure for using your paths.
+To run the simulation, a config file is needed, an example is provided in the 5gm-rwi-simulation's "example" folder. Take a look at it and configure for using your paths.
 Use your favorite (ASCII) text editor (notepad, vi, etc.) to edit config.py. Make sure the `wibach_bin` variable in `config.py` matches your InSite paths and similar things.
 Once you configure the paths and how you want to run the simulation, execute `rwi-simulation` with the following (or similar) commands:
 ```bash
-cd example_working
-# assuming you are inside the `example_working` directory, set PYTHONPATH so `config.py` can be found
+cd example
+# assuming you are inside the `example` directory, set PYTHONPATH so `config.py` can be found
 # Find your SUMO's tools folder and also add it to PYTHONPATH
 PYTHONPATH=$(pwd):/usr/share/sumo/tools/:$PYTHONPATH rwi-simulation
 ```
@@ -148,7 +148,7 @@ The results of the ray-tracing & SUMO simulations can be stored in an SQLite dat
 Go to the folder of the project 5gm-data and use the command:
 ```bash
 cd 5gm-rwi-simulation
-PYTHONPATH=$(pwd)/example_working:$PYTHONPATH python todb.py
+PYTHONPATH=$(pwd)/example:$PYTHONPATH python todb.py
 ```
 
 ## Stage 3: Converting the database into a file suitable to machine learning packages such as Keras
