@@ -29,6 +29,8 @@ To execute the whole process:
 
 # Getting started: Installation
 
+Linux is assumed.
+
 ## Quick and dirty installation
 
 ```bash
@@ -43,6 +45,15 @@ git clone https://github.com/lasseufpa/5gm-data
 cd 5gm-data
 python setup.py install
 ```
+
+After a successful installation, the folders 5gm-data and 5gm-rwi-simulation have been created at /home/myname and four Python packages installed. For example, if you use `pip freeze | grep rwi`, you should find:
+```
+rwimodeling==1.0.3
+rwiparsing==1.1
+rwisimulation==1.2.1
+```
+(the version numbers may differ). The fourth installed package is 5gmdata.
+
 ## Detailed installation procedure and associated information
 
 This assumes the steps required for all 4 stages in the process, including running the ray-tracing and traffic simulators.  Basically, one needs to clone the Github projects: 5gm-rwi-simulation (for stage 1 and 2), 5gm-data (for stage 3) and an application such as 5gm-beam-selection, which is an example of stage 4. As mentioned, one may simply use the provided [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
