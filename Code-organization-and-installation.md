@@ -21,7 +21,7 @@ To execute the whole process:
 
 3)  convert5gmv1ForBeamSelectionInPython.py (old db_to_numpy.py) => located in the 5gm-data Github project, it performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other data structures and signal processing can be obtained
 
-4) XX.py => located in XX, as an example of application.
+4) deep_ann_classifier.py => located in the 5gm-beam-selection project (https://github.com/lasseufpa/5gm-beam-selection), it is an example of application that uses data organized as a npz (numPy arrays) binary file.
 
 # Getting started: Installation
 
@@ -93,59 +93,29 @@ PYTHONPATH=$(pwd):/usr/share/sumo/tools/:$PYTHONPATH rwi-simulation
 The command above is doing two things: updating the PYTHONPATH environment variable such that the current folder (obtained with the pwd command) is the first in the path and invoking the "executable" rwi-simulation, which is located for example at 
  /home/myname/.environments/insite/bin/rwi-simulation (this is a Python strategy).
 
+When the simulation ends, InSite has created the files inside folders with names that end with a number, such as output0001, output0001, etc. In the next stages, the files in these folders are used to compose a database.
+
 ## Stage 2: Organizing raw data into a 5GMdata database
 
-When finished, the results can be stored in an SQLite database (`episodedata.db`). 
+The results of the ray-tracing & SUMO simulations can be stored in an SQLite database (`episodedata.db`). 
 Go to the folder of the project 5gm-data and use the command:
 ```bash
-cd 5gm-data
+cd 5gm-rwi-simulation
 PYTHONPATH=$(pwd)/example_working:$PYTHONPATH python todb.py
 ```
 
 ## Stage 3: Converting the database into a file suitable to machine learning packages such as Keras
 
-The database can then be used to further process the data, and generate a binary NumPy file for example. The script `db_to_numpy.py` is an exhaustive example of reading almost all the data in the database and saving it to a binary file. It works as a reference for accessing the data. Another useful description of the database is available reading the code in `save5gmdata.py`.
+The database can then be used to further process the data, and generate a binary NumPy file for example. The script `convert5gmv1ForBeamSelectionInPython.py` is an example of exhaustively reading almost all the data in the database and saving it to a binary file. It works as a reference for accessing the data. Another useful description of the database is obtained by reading `save5gmdata.py`.
 
 ```bash
 cd 5gm-data
-python db_to_numpy.py
+python convert5gmv1ForBeamSelectionInPython.py
 ```
 
 ## Stage 4: Running the code of a machine learning application
-OUTDATED, more info on ML with @1176325.
-To train an example classifier clone and run [vn-mimo-dnn](https://gitlab.lasse.ufpa.br/software/python-machine-learning/vn-mimo-dnn).
 
-```bash
-git clone https://gitlab.lasse.ufpa.br/software/python-machine-learning/vn-mimo-dnn
-# just and example of parsing the TFRecrod file
-PYTHONPATH=$(pwd):$PYTHONPATH python vn-mimo-dnn/inputprocessing.py
-# train the classifier
-PYTHONPATH=$(pwd):$PYTHONPATH python vn-mimo-dnn/classifier.py
-```
-
-# Database files already available
-
-Generated with bug usage of [calcrxpower](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/master/rwisimulation/calcrxpower.py), was using degree angles when radians should be used, also we are not sure on the cos/sin of azimuth and elevation angle.
-
-* From Jan 27-28 weekend: [TFRecord](https://owncloud.lasseufpa.org/s/lEe4g4WyKgTv0GC)
-* From Jan 27-30 (include the previous): [TFRecord](https://owncloud.lasseufpa.org/s/4j0FPsz0Vlsv4e5)
-* From Jan 27-31 (include the previous): [TFRecord](https://owncloud.lasseufpa.org/s/t3SoD7zdOZmfXw6) [NPZ](https://owncloud.lasseufpa.org/s/TYhK2lZBz29NNoC)
-
-Simulation with all generated files, so the TFRecord can be recalculated: [rwi-simulation-31012018-full.zip](https://owncloud.lasseufpa.org/s/R1JZaCgebIUjjD8)
-
-* [NPZ](https://owncloud.lasseufpa.org/s/N9mA3BcLgKBi1s8) with the angles of the best path, departure and arrival.
-* [NPZ](https://owncloud.lasseufpa.org/s/N7OjJtMD68LnYgK) correctly using calcrxpower `antenna_number = 4`
-* [NPZ](https://owncloud.lasseufpa.org/s/swflG2qOTYno9qs) correctly using calcrxpower with `antenna_number = 6`
-* [NPZ](https://owncloud.lasseufpa.org/s/8OgxnQJm0p3YLox) correctly using calcrxpower with `antenna_number = 6` and with "full paths"
-* [NPZ](https://owncloud.lasseufpa.org/s/EqTo8y3f2YFBEDm) excluding LOS correctly using calcrxpower with `antenna_number = 6` and with "full paths"
-
-# Episodes
-
-* [NPZ](https://owncloud.lasseufpa.org/s/icxWClw9sETc7fL) one episode
-
-# New format
-
-[episodedata.db](https://owncloud.lasseufpa.org/s/neWGvGi7jEDfI1v) to read with [db_to_numpy.py](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/episode/db_to_numpy.py) was generated using [todb.py](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/episode/todb.py) with [allresults-09022017.zip](https://owncloud.lasseufpa.org/s/1FKH6atsiEC0vhk) as input.
+Assuming you have the correct data file(s), to train an example classifier clone [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection), then cd to classification and execute `deep_ann_classifier.py`.
 
 # Cheatsheet
 
