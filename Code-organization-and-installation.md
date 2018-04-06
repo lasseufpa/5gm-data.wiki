@@ -12,7 +12,7 @@ The motivation is having signals and channels used in telecommunications to perf
 
 ![5GM data generation process](https://github.com/lasseufpa/5gm-data/blob/master/documentation/block-diagram.png)
 
-We provide code for executing all 4 stages, and also some of the generated datasets to promote reproducible research. The user may simply use the [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications), skipping all stages but the fourth or using his/her own ML code. The provided data can be in 5GMdata format (output of stage 2) or in a format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files), as the output of stage 3. The information provided here concerns all stages but someone that wants to simply use a given dataset can jump directly to its URL.
+We provide code for executing all 4 stages, and also some of the generated datasets to promote reproducible research. The user may simply use the [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications), skipping all stages but the fourth or using his/her own ML code. The provided data can be in 5GMdata format (output of stage 2) or in a format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files), as the output of stage 3. The information provided here concerns all stages but someone that wants to simply use a given dataset can find it [here](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
 
 # Summary of code organization
 
@@ -28,6 +28,22 @@ To execute the whole process:
 4) deep_ann_classifier.py => located in the [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection) project, which should be cloned, it is an example of application that uses data organized as a npz (numPy arrays) binary file.
 
 # Getting started: Installation
+
+## Quick and dirty installation
+
+```bash
+# If you have a Python virtual environment use workon to enable it
+# Choose a folder and cd to that folder, which is assumed here to be /home/myname
+cd /home/myname
+git clone https://github.com/lasseufpa/5gm-rwi-simulation
+cd 5gm-rwi-simulation
+python setup.py install
+cd ..
+git clone https://github.com/lasseufpa/5gm-data
+cd 5gm-data
+python setup.py install
+```
+## Detailed installation procedure and associated information
 
 This assumes the steps required for all 4 stages in the process, including running the ray-tracing and traffic simulators.  Basically, one needs to clone the Github projects: 5gm-rwi-simulation (for stage 1 and 2), 5gm-data (for stage 3) and an application such as 5gm-beam-selection, which is an example of stage 4. As mentioned, one may simply use the provided [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
 
