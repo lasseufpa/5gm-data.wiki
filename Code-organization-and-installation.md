@@ -44,9 +44,11 @@ mkvirtualenv -p python3 insite
 workon insite
 ```
 
-Download and install the project 5gm-rwi-simulation
+## Download and install the project 5gm-rwi-simulation
 
-To create the database to run the experiment clone the following project: [5gm-rwi-simulation](https://github.com/lasseufpa/5gm-rwi-simulation). The following commands can be issued:
+If you are not going to run your own simulations (you will skip stage 1) and use 5GMdata already available, you can skip the steps below and simply install the project 5gm-data as described in the next subsection.
+
+To execute stage 1 and create a database running simulations, clone the following project: [5gm-rwi-simulation](https://github.com/lasseufpa/5gm-rwi-simulation). The following commands can be issued:
 
 ```bash
 # Choose a folder and cd to that folder, which is assumed here to be /home/myname
@@ -62,6 +64,20 @@ python setup.py install
 The setup.py script will automatically install 5gm-rwi-simulation mandatory dependencies (such as 5gm-rwi-parsing) in your virtual environment (e.g., at folder /home/myname/.environments/insite/lib/python3.5/site-packages/). See additional details in the cheatsheet in the bottom of this page.
 
 (Obs: in case you are using both Windows 10 and Linux (subsystem), you need to issue the installation commands on the system that you will use to execute the code.)
+
+## Download and install the project 5gm-data
+
+Clone the following project: [5gm-data](https://github.com/lasseufpa/5gm-data) and install the package:
+
+```bash
+# Choose a folder and cd to that folder, which is assumed here to be /home/myname
+cd /home/myname
+git clone https://github.com/lasseufpa/5gm-data
+cd 5gm-data
+python setup.py install
+```
+
+## Other packages and softwares
 
 Some users may want to simply invoke InSite and, in this case, the following dependencies are not needed. But for a complete install, that enables you to run all scripts, issue:
 ```bash
