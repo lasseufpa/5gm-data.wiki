@@ -16,7 +16,7 @@ We provide code for executing all 4 stages, and also some of the generated datas
 
 # Summary of code organization
 
-All related projects start with prefix 5gm at Github. The scripts that concern interaction with Remcom Wireless Insite (RWI) are identified by the acronym rwi and are used in stage 1. For example, the 5gm-rwi-parsing project has code to automatically parse the output of a ray-tracing simulation.
+All related projects start with prefix 5gm at Github. The scripts that concern interaction with Remcom Wireless Insite (RWI) are identified by the acronym rwi and are used in stage 1. For example, the 5gm-rwi-parsing project has code to automatically parse the output of a ray-tracing simulation. Note the name of the project at Github differs from the Python package name. For example, the project 5gm-rwi-parsing has the code for the Python package rwiparsing.
 To execute the whole process:
 
 1) simulation.py => located in the 5gm-rwi-simulation Github project (you should clone 5gm-rwi-simulation), it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before running it, make sure you edit the config.py and inform the correct path for key files
@@ -125,37 +125,30 @@ Assuming you have the correct data file(s), to train an example classifier clone
 
 # Cheatsheet
 
-## Update all projects
+## See what packages are installed
 
+When installing 5gm-data, mandatory dependencies are automatically installed in your system. To see them, one can type `pip freeze`. 
+
+## To see where a specific package was installed: `pip show`:
+
+Example:
 ```bash
-cd 5gm-rwi-simulation/
-git pull
-python setup.py install
-pip install --upgrade git+https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-parsing@master#egg=rwiparsing
-pip install --upgrade git+https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-3d-modeling@master#egg=rwimodeling
-```
-
-## See installed packages
-
-When installing 5gm-data, mandatory dependencies are automatically installed in your system. To see them, one can type `pip freeze`. To see where they were installed: `pip show`.
-
-```bash
-$ pip show rwiparsing
-Name: rwiparsing
-Version: 1.0
-Summary: Parsing of Remcom Wireless InSite .p2m files
-Home-page: https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-parsing
+$ pip show rwisimulation
+Name: rwisimulation
+Version: 1.2.1
+Summary: Run simulations in Remcom Wireless InSite
+Home-page: https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation
 Author: LASSE
 Author-email: pedosb@gmail.com
 License: UNKNOWN
-Location: /Users/psb/.virtualenvs/intellij/lib/python3.6/site-packages
-Requires:
+Location: /home/aldebaro/.environments/insitev2/lib/python3.5/site-packages/rwisimulation-1.2.1-py3.5.egg
+Requires: numpy, rwiparsing, rwimodeling
 ```
 
-## Modify code or update an "automatically" installed dependencies
+## Modify code or update an "automatically" installed dependencies:
 
 The suggestion is that you do not directly edit a dependency file.
-As an example, 5gm-rwi-parsing was automatically installed. If you want to modify it, instead of finding the file in your dependencies folder and modifying it, you should obtain the specific project source code from Github (clone 5gm-rwi-parsing, which is different than installing it as a dependency), modify it and then install the new version.
+As an example, as a dependency of 5gm-data, the files in the 5gm-rwi-parsing project may have been automatically installed in a "system" folder. If you want to modify code from 5gm-rwi-parsing, instead of finding the file in your system / dependencies folder and modifying it, you should obtain the specific project source code from Github (clone 5gm-rwi-parsing), modify it and then install the new version with:
 
 ```bash
 git clone https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-parsing
@@ -163,11 +156,14 @@ git clone https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-pars
 cd rwi-parsing
 python setup.py install
 ```
+Note the procedure above is different from simply installing a package as a dependency. It is the correct procedure to edit / modify a file within a package. Bottom line: a dependency must not be edited directly on the dependencies folder.
 
-Hint from Pedro: 
-Sometimes if I think that a file/package is not being overwritten I remove it and then install it again. To uninstall I use `pip show` to see where it is installed "Location:" and remove the folder.
+## Remove a package to make sure you are using the right version:
 
-## See from where a Python module is being imported
+Hint from Pedro Batista: 
+Sometimes if I think that a file/package is not being properly overwritten, I remove it and then install it again. To uninstall I use `pip show` to see where it is installed (see "Location:") and remove the folder.
+
+## See inside Python from where a given Python module is being imported:
 
 ```python
 import rwiparsing
