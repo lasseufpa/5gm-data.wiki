@@ -17,10 +17,9 @@ To execute the whole process:
 
 1) simulation.py => located in the 5gm-rwi-simulation Github project, it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before running it, make sure you edit the config.py and inform the correct path for key files
 
-2)  todb.py => located in the 5gm-data Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
+2)  todb.py => located in the 5gm-rwi-simulation Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
 
-3)  db_to_numpy.py => located in the 5gm-data Github project, it performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other post-processing and 
- signal processing can be included
+3)  convert5gmv1ForBeamSelectionInPython.py (old db_to_numpy.py) => located in the 5gm-data Github project, it performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other data structures and signal processing can be obtained
 
 4) XX.py => located in XX, as an example of application.
 
@@ -62,7 +61,7 @@ The setup.py script will automatically install 5gm-rwi-simulation mandatory depe
 
 Some users may want to simply invoke InSite and, in this case, the following dependencies are not needed. But for a complete install, that enables you to run all scripts, issue:
 ```bash
-pip install tensorflow Shapely sqlalchemy
+pip install tensorflow Shapely sqlalchemy h5py
 ```
 
 For flexibility on dealing with mobility of users (cars, etc.), the open source SUMO is needed. Its installation instructions are provided at http://www.sumo.dlr.de/userdoc/Installing.html
