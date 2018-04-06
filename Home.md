@@ -77,6 +77,8 @@ It is assumed that InSite is properly installed and its command line tools are i
 
 # After Installation: Running
 
+## Stage 1: Running the ray-tracing and traffic simulators
+
 To run the simulation, a config file is needed, an example is provided in the 5gm-rwi-simulation's "example_working" folder. Take a look at it and configure for using your paths.
 Use your favorite (ASCII) text editor (notepad, vi, etc.) to edit config.py. Make sure the `wibach_bin` variable in `config.py` matches your InSite paths and similar things.
 Once you configure the paths and how you want to run the simulation, execute `rwi-simulation` with the following (or similar) commands:
@@ -90,20 +92,25 @@ PYTHONPATH=$(pwd):/usr/share/sumo/tools/:$PYTHONPATH rwi-simulation
 The command above is doing two things: updating the PYTHONPATH environment variable such that the current folder (obtained with the pwd command) is the first in the path and invoking the "executable" rwi-simulation, which is located for example at 
  /home/myname/.environments/insite/bin/rwi-simulation (this is a Python strategy).
 
-### Stage 2
+## Stage 2: Organizing raw data into a 5GMdata database
 
-When finished, the results can be stored in an SQLite database (`episodedata.db`) using the command:
+When finished, the results can be stored in an SQLite database (`episodedata.db`). 
+Go to the folder of the project 5gm-data and use the command:
 ```bash
-cd ../
+cd 5gm-data
 PYTHONPATH=$(pwd)/example_working:$PYTHONPATH python todb.py
 ```
 
-The database can then be used to further process the data, and generate a binary NumPy file for example. The script `db_to_numpy.py` is an exhaustive example of reading almost all the data in the database and saving it to a binary file, it is the main reference for accessing the data. Another useful description of the database is available reading the code in `save5gmdata.py`.
+## Stage 3: Converting the database into a file suitable to machine learning packages such as Keras
+
+The database can then be used to further process the data, and generate a binary NumPy file for example. The script `db_to_numpy.py` is an exhaustive example of reading almost all the data in the database and saving it to a binary file. It works as a reference for accessing the data. Another useful description of the database is available reading the code in `save5gmdata.py`.
 
 ```bash
+cd 5gm-data
 python db_to_numpy.py
 ```
 
+## Stage 4: Running the code of a machine learning application
 OUTDATED, more info on ML with @1176325.
 To train an example classifier clone and run [vn-mimo-dnn](https://gitlab.lasse.ufpa.br/software/python-machine-learning/vn-mimo-dnn).
 
@@ -144,7 +151,7 @@ Simulation with all generated files, so the TFRecord can be recalculated: [rwi-s
 ## Update all projects
 
 ```bash
-cd rwi-simulation/
+cd 5gm-rwi-simulation/
 git pull
 python setup.py install
 pip install --upgrade git+https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-parsing@master#egg=rwiparsing
@@ -153,7 +160,7 @@ pip install --upgrade git+https://gitlab.lasse.ufpa.br/software/python-machine-l
 
 ## See installed packages
 
-Mandatory dependencies where automatically installed in your systems, to see them you could type `pip freeze` and to see where they were installed `pip show` can be used.
+When installing 5gm-data, mandatory dependencies are automatically installed in your system. To see them, one can type `pip freeze`. To see where they were installed: `pip show`.
 
 ```bash
 $ pip show rwiparsing
@@ -168,18 +175,20 @@ Location: /Users/psb/.virtualenvs/intellij/lib/python3.6/site-packages
 Requires:
 ```
 
-## Update an "automatically" installed dependencies
+## Modify code or update an "automatically" installed dependencies
 
-As an example, rwi-parsing was automatically installed, if you want to modify it, you can obtain the source code from GitLab, modify it and then install the new version.
+The suggestion is that you do not directly edit a dependency file.
+As an example, 5gm-rwi-parsing was automatically installed. If you want to modify it, instead of finding the file in your dependencies folder and modifying it, you should obtain the specific project source code from Github (clone 5gm-rwi-parsing, which is different than installing it as a dependency), modify it and then install the new version.
 
 ```bash
 git clone https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-parsing
-cd rwi-parsing
 # do your changes and then install with your modifications
+cd rwi-parsing
 python setup.py install
 ```
 
-Sometimes if I think that a file/pakcage is not being overwritten I remove it and then install it again. To uninstall I use `pip show` to see where it is installed "Location:" and remove the folder.
+Hint from Pedro: 
+Sometimes if I think that a file/package is not being overwritten I remove it and then install it again. To uninstall I use `pip show` to see where it is installed "Location:" and remove the folder.
 
 ## See from where a Python module is being imported
 
