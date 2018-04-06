@@ -6,7 +6,7 @@ Suggested reading: "5G MIMO Data for Machine Learning: Application to Beam-Selec
 
 The motivation is having signals and channels used in telecommunications to perform machine learning (ML). The adopted process is as follows: Python code repeatedly invokes both a traffic simulator (SUMO) and a ray-tracing simulator (Remcom Wireless InSite) to obtain raw data, for example, representing MIMO channels. The simulations with SUMO and InSite compose the first stage of the process. In the second stage, the raw data is organized into a 5GMdata database (we use SQLAlchemy - https://www.sqlalchemy.org) according to the target application, which can be channel estimation, beam training, etc. A third (we call it post-processing) stage is to convert the 5GMdata into a format suitable for machine learning. The fourth stage regards running the ML experiment using, e.g., deep learning with Keras.
 
-![5GM data generation process](https://github.com/lasseufpa/5gm-data/blob/master/documentation/block-diagram.pdf)
+![5GM data generation process](https://github.com/lasseufpa/5gm-data/blob/master/documentation/block-diagram.png)
 
 We provide code for executing all 4 stages, and also some of the generated datasets to promote reproducible research. The user may simply use the datasets, skipping all stages but the fourth or using his/her own ML code. The provided data can be in 5GMdata format (output of stage 2) or in a format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files), as the output of stage 3. The information provided here concerns all stages but someone that wants to simply use a given dataset can jump directly to its URL.
 
