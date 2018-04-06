@@ -35,6 +35,8 @@ Linux is assumed.
 
 ```bash
 # If you have a Python virtual environment use workon to enable it
+# Install all used packages
+pip install Shapely sqlalchemy h5py tensorflow
 # Choose a folder and cd to that folder, which is assumed here to be /home/myname
 cd /home/myname
 git clone https://github.com/lasseufpa/5gm-rwi-simulation
@@ -108,7 +110,7 @@ python setup.py install
 
 Some users may want to simply invoke InSite and, in this case, the following dependencies are not needed. But for a complete install, that enables you to run all scripts, issue:
 ```bash
-pip install tensorflow Shapely sqlalchemy h5py
+pip install Shapely sqlalchemy h5py tensorflow
 ```
 
 For flexibility on dealing with mobility of users (cars, etc.), the open source SUMO is needed. Its installation instructions are provided at http://www.sumo.dlr.de/userdoc/Installing.html
