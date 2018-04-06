@@ -172,7 +172,7 @@ Assuming you have the correct data file(s), to train an example classifier clone
 
 ## See what packages are installed
 
-When installing 5gm-data, mandatory dependencies are automatically installed in your system. To see them, one can type `pip freeze`. 
+When installing 5gm-data, mandatory dependencies are automatically installed in your system. To see them, one can type `pip freeze`. If there are many files, use grep to filter. For example, to see all rwi packages: `pip freeze | grep rwi`.
 
 ## To see where a specific package was installed: `pip show`:
 
@@ -190,7 +190,7 @@ Location: /home/aldebaro/.environments/insitev2/lib/python3.5/site-packages/rwis
 Requires: numpy, rwiparsing, rwimodeling
 ```
 
-## Modify code or update an "automatically" installed dependencies:
+## Do not modify code or update a file that is part of an "automatically" installed dependency:
 
 The suggestion is that you do not directly edit a dependency file.
 As an example, as a dependency of 5gm-data, the files in the 5gm-rwi-parsing project may have been automatically installed in a "system" folder. If you want to modify code from 5gm-rwi-parsing, instead of finding the file in your system / dependencies folder and modifying it, you should obtain the specific project source code from Github (clone 5gm-rwi-parsing), modify it and then install the new version with:
