@@ -1,6 +1,12 @@
-# Basic information
+# Reference
 
 The main reference is "5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning", Aldebaro Klautau, Pedro Batista, Nuria Gonzalez-Prelcic, Yuyang Wang and Robert W. Heath Jr, ITA'2018 (available at http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf).
+
+# Basic information
+
+The goal is to have signals and channels used in telecommunications to perform machine learning. Code in Python repeatedly invokes a traffic simulator (SUMO) and a ray-tracing simulator (Remcom Wireless InSite) to obtain raw data. The simulations with SUMO and InSite compose the first stage. The second stage is to organize the raw data into a 5GMdata database (we use SQLAlchemy - https://www.sqlalchemy.org) according to the target application. A third (we call it post-processing) stage is to convert the 5GMdata into a format suitable for machine learning.
+
+We provide code for executing all 3 stages, and also some datasets. The provided data can be in 5GMdata format (output of stage 2) or as files to be used in Python (numPy arrays in a .npz file) or Matlab (hdf5 files).
 
 In the rwi-simulation Python module, the 3 main scripts are:
 
