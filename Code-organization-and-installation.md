@@ -4,7 +4,7 @@ Suggested reading: "5G MIMO Data for Machine Learning: Application to Beam-Selec
 
 # Available data
 
-If just looking for the data, go to [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
+If just looking for the data, jump to [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
 
 # Basic information
 
