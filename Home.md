@@ -1,25 +1,26 @@
 # Reference
 
-The main reference is "5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning", Aldebaro Klautau, Pedro Batista, Nuria Gonzalez-Prelcic, Yuyang Wang and Robert W. Heath Jr, ITA'2018 (available at http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf).
+Suggested reading: "5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning", Aldebaro Klautau, Pedro Batista, Nuria Gonzalez-Prelcic, Yuyang Wang and Robert W. Heath Jr, ITA'2018 (available at http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf).
 
 # Basic information
 
-The goal is to have signals and channels used in telecommunications to perform machine learning. Code in Python repeatedly invokes a traffic simulator (SUMO) and a ray-tracing simulator (Remcom Wireless InSite) to obtain raw data. The simulations with SUMO and InSite compose the first stage. The second stage is to organize the raw data into a 5GMdata database (we use SQLAlchemy - https://www.sqlalchemy.org) according to the target application. A third (we call it post-processing) stage is to convert the 5GMdata into a format suitable for machine learning.
+The motivation is having signals and channels used in telecommunications to perform machine learning (ML). The adopted process is as follows: Python code repeatedly invokes both a traffic simulator (SUMO) and a ray-tracing simulator (Remcom Wireless InSite) to obtain raw data, for example, MIMO channels. The simulations with SUMO and InSite compose the first stage of the process. In the second stage, the raw data is organized into a 5GMdata database (we use SQLAlchemy - https://www.sqlalchemy.org) according to the target application, which can be channel estimation, beam training, etc. A third (we call it post-processing) stage is to convert the 5GMdata into a format suitable for machine learning. The fourth stage regards running the ML experiment using, e.g., deep learning with Keras.
 
-We provide code for executing all 3 stages, and also some datasets. The provided data can be in 5GMdata format (output of stage 2) or as files to be used in Python (numPy arrays in a .npz file) or Matlab (hdf5 files).
+We provide code for executing all 4 stages, and also some of the generated datasets to promote reproducible research. The user may simply use the datasets, skipping all stages but the fourth or using his/her own ML code. The provided data can be in 5GMdata format (output of stage 2) or in a format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files), as the output of stage 3. The information provided here concerns all stages but someone that wants to simply use a given dataset can jump directly to its URL.
 
-In the rwi-simulation Python module, the 3 main scripts are:
+# Summary of code organization
 
-1) simulation.py => repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite
+All related projects start with prefix 5gm at Github. The scripts that concern interaction with Remcom Wireless Insite (RWI) are identified by the acronym rwi and are used in stage 1. For example, the 5gm-rwi-parsing project has code to automatically parse the output of a ray-tracing simulation.
+To execute the whole process:
 
-2)  todb.py => Converts from raw data to a database (builds a dataset with 5GMdata)
+1) simulation.py => located in the 5gm-rwi-simulation Github project, it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before running it, make sure you edit the config.py and inform the correct path for key files
 
-3)  db_to_numpy.py => Performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other post-processing and 
- signal processing can be included.
+2)  todb.py => located in the 5gm-data Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
 
-# GitLab
+3)  db_to_numpy.py => located in the 5gm-data Github project, it performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other post-processing and 
+ signal processing can be included
 
-Be sure to setup a [GitLab SSH key](https://gitlab.lasse.ufpa.br/profile/keys), and have it configured in the environment you are using. It is mandatory to use SSH keys because dependencies management (private).
+4) XX.py => located in XX, as an example of application.
 
 # Getting started: Installation
 
