@@ -4,7 +4,7 @@ Suggested reading: "5G MIMO Data for Machine Learning: Application to Beam-Selec
 
 # Basic information
 
-The motivation is having signals and channels used in telecommunications to perform machine learning (ML). The adopted process is as follows: Python code repeatedly invokes both a traffic simulator (SUMO) and a ray-tracing simulator (Remcom Wireless InSite) to obtain raw data, for example, MIMO channels. The simulations with SUMO and InSite compose the first stage of the process. In the second stage, the raw data is organized into a 5GMdata database (we use SQLAlchemy - https://www.sqlalchemy.org) according to the target application, which can be channel estimation, beam training, etc. A third (we call it post-processing) stage is to convert the 5GMdata into a format suitable for machine learning. The fourth stage regards running the ML experiment using, e.g., deep learning with Keras.
+The motivation is having signals and channels used in telecommunications to perform machine learning (ML). The adopted process is as follows: Python code repeatedly invokes both a traffic simulator (SUMO) and a ray-tracing simulator (Remcom Wireless InSite) to obtain raw data, for example, representing MIMO channels. The simulations with SUMO and InSite compose the first stage of the process. In the second stage, the raw data is organized into a 5GMdata database (we use SQLAlchemy - https://www.sqlalchemy.org) according to the target application, which can be channel estimation, beam training, etc. A third (we call it post-processing) stage is to convert the 5GMdata into a format suitable for machine learning. The fourth stage regards running the ML experiment using, e.g., deep learning with Keras.
 
 We provide code for executing all 4 stages, and also some of the generated datasets to promote reproducible research. The user may simply use the datasets, skipping all stages but the fourth or using his/her own ML code. The provided data can be in 5GMdata format (output of stage 2) or in a format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files), as the output of stage 3. The information provided here concerns all stages but someone that wants to simply use a given dataset can jump directly to its URL.
 
@@ -24,79 +24,75 @@ To execute the whole process:
 
 # Getting started: Installation
 
+This assumes the steps required for all 4 stages in the process, including running the ray-tracing and traffic simulators. As mentioned, one can simply use the provided datasets.
+
 All the configuration was tested on OS X 10.13.2 and ArchLinux with Kernel 4. But if the dependencies are installed on Windows it should also work. The easiest way on Windows is to have Windows 10 and install the "Linux subsystem" that Microsoft provides (instructions at https://docs.microsoft.com/en-us/windows/wsl/install-win10). In this case, to have access to files in both systems (Windows and its Linux subsystem), when creating files on "Linux", use the Windows file system (for example: /mnt/c or /mnt/d on Linux for C:\ and D:\ on Windows, respectively).
 
-It is assumed that Python 3 is used. You can see if Python is installed issuing the command `python` or `python3`. You will also need pip (or pip3, which can be installed with `sudo apt install python3-pip` for example).
+It is assumed that Python 3 is used. You can see if Python is installed issuing the command `python` or `python3`. You will also need pip to install software (or pip3, which can be installed with `sudo apt install python3-pip` for example).
 
 It is advised to run the commands bellow inside a Python virtualenv. See [virtualenvwrapper install](https://virtualenvwrapper.readthedocs.io/en/latest/install.html) for installation. If you will not be using virtualenvwrapper you can skip the next commands session.
 
 ```bash
 # create a virtualenv to work on
 mkvirtualenv -p python3 insite
-# if you close the terminal run the command below to get back into the virtualenv
+# if you close the terminal, when restarting later on, run the command below to get back into the virtualenv
 workon insite
 ```
 
 Download and install the project rwisimulation
 
-To create the database to run the experiment clone the following project: [rwisimulation](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation). The following commands can be issued:
+To create the database to run the experiment clone the following project: [rwisimulation](https://github.com/lasseufpa/5gm-rwi-simulation). The following commands can be issued:
 
 ```bash
 # Choose a folder and cd to that folder, which is assumed here to be /home/myname
 cd /home/myname
-git clone https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation
-cd rwi-simulation
+git clone https://github.com/lasseufpa/5gm-rwi-simulation
+cd 5gm-rwi-simulation
 ```
 
-Now you can choose the branch or work with the main one. The current latest version is episode:
-```bash
-# The latest version is in branch episode, if you need it do
-git checkout episode
-```
-
-To install the rwi-simulation issue the following command. rwi-simulation mandatory dependencies (such as rwi-parsing) will be automatically installed in your virtual environment (e.g., at folder /home/myname/.environments/insite/lib/python3.5/site-packages/) see additional details in the cheatsheet in the bottom of this page:
+After retrieving the code, to properly install 5gm-rwi-simulation and its dependencies in your computer, issue the following command:
 ```bash
 python setup.py install
 ```
-Recall that in case you are using both Windows 10 and Linux (subsystem), you need to issue the previous command on the system that you will use to execute the code.
+The setup.py script will automatically install 5gm-rwi-simulation mandatory dependencies (such as 5gm-rwi-parsing) in your virtual environment (e.g., at folder /home/myname/.environments/insite/lib/python3.5/site-packages/). See additional details in the cheatsheet in the bottom of this page.
 
-Some users may want to simply invoke InSite and, in this case, the following dependencies are not needed. But for a complete install, that enables you to organize all data in a TFRecord or database, issue:
+(Obs: in case you are using both Windows 10 and Linux (subsystem), you need to issue the installation commands on the system that you will use to execute the code.)
+
+Some users may want to simply invoke InSite and, in this case, the following dependencies are not needed. But for a complete install, that enables you to run all scripts, issue:
 ```bash
-# if you want to generate the TFRecord or the database, install the optional dependencies
 pip install tensorflow Shapely sqlalchemy
 ```
 
 For flexibility on dealing with mobility of users (cars, etc.), the open source SUMO is needed. Its installation instructions are provided at http://www.sumo.dlr.de/userdoc/Installing.html
-
+In summary, the commands are:
 ```bash
 # for Ubuntu
 sudo add-apt-repository ppa:sumo/stable
 sudo apt-get update
 sudo apt-get install sumo-tools
 ```
-To check the installation, you can try to invoke sumo from command line (on Windows, the executable is sumo.exe and sumo on Linux). For other command line applications in Sumo's package, seee http://www.sumo.dlr.de/userdoc/Basics/Using_the_Command_Line_Applications.html
+To check the installation, you can try to invoke sumo from command line (on Windows, the executable is sumo.exe and sumo on Linux). For other command line applications in Sumo's package, see http://www.sumo.dlr.de/userdoc/Basics/Using_the_Command_Line_Applications.html
+
+It is assumed that InSite is properly installed and its command line tools are in your system PATH. InSite GUI runs only on Windows but we use its tools wibatch and calcprop from a Linux command line.
 
 # After Installation: Running
 
-To run the simulation, a config file is needed, an example one is provided in rwisimulation's "example_working" folder. Take a look at it and configure for using your paths.
-
-```bash
-cd example_working
-more config.py
-```
-
+To run the simulation, a config file is needed, an example is provided in the 5gm-rwi-simulation's "example_working" folder. Take a look at it and configure for using your paths.
 Use your favorite (ASCII) text editor (notepad, vi, etc.) to edit config.py. Make sure the `wibach_bin` variable in `config.py` matches your InSite paths and similar things.
 Once you configure the paths and how you want to run the simulation, execute `rwi-simulation` with the following (or similar) commands:
 ```bash
+cd example_working
 # assuming you are inside the `example_working` directory, set PYTHONPATH so `config.py` can be found
 # Find your SUMO's tools folder and also add it to PYTHONPATH
 PYTHONPATH=$(pwd):/usr/share/sumo/tools/:$PYTHONPATH rwi-simulation
 ```
 
-The command below is doing two things: updating the PYTHONPATH environment variable such that the current folder (obtained with the pwd command) is the first in the path and invoking the "executable" rwi-simulation, which is located for example at 
+The command above is doing two things: updating the PYTHONPATH environment variable such that the current folder (obtained with the pwd command) is the first in the path and invoking the "executable" rwi-simulation, which is located for example at 
  /home/myname/.environments/insite/bin/rwi-simulation (this is a Python strategy).
 
-When finished the results can be stored in an SQLite database (`episodedata.db`) using the command:
+### Stage 2
+
+When finished, the results can be stored in an SQLite database (`episodedata.db`) using the command:
 ```bash
 cd ../
 PYTHONPATH=$(pwd)/example_working:$PYTHONPATH python todb.py
