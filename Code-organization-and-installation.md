@@ -12,24 +12,24 @@ The motivation is having signals and channels used in telecommunications to perf
 
 ![5GM data generation process](https://github.com/lasseufpa/5gm-data/blob/master/documentation/block-diagram.png)
 
-We provide code for executing all 4 stages, and also some of the generated datasets to promote reproducible research. The user may simply use the datasets, skipping all stages but the fourth or using his/her own ML code. The provided data can be in 5GMdata format (output of stage 2) or in a format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files), as the output of stage 3. The information provided here concerns all stages but someone that wants to simply use a given dataset can jump directly to its URL.
+We provide code for executing all 4 stages, and also some of the generated datasets to promote reproducible research. The user may simply use the [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications), skipping all stages but the fourth or using his/her own ML code. The provided data can be in 5GMdata format (output of stage 2) or in a format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files), as the output of stage 3. The information provided here concerns all stages but someone that wants to simply use a given dataset can jump directly to its URL.
 
 # Summary of code organization
 
 All related projects start with prefix 5gm at Github. The scripts that concern interaction with Remcom Wireless Insite (RWI) are identified by the acronym rwi and are used in stage 1. For example, the 5gm-rwi-parsing project has code to automatically parse the output of a ray-tracing simulation.
 To execute the whole process:
 
-1) simulation.py => located in the 5gm-rwi-simulation Github project, it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before running it, make sure you edit the config.py and inform the correct path for key files
+1) simulation.py => located in the 5gm-rwi-simulation Github project (you should clone 5gm-rwi-simulation), it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before running it, make sure you edit the config.py and inform the correct path for key files
 
-2)  todb.py => located in the 5gm-rwi-simulation Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
+2)  todb.py => also located in the 5gm-rwi-simulation Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
 
-3)  convert5gmv1ForBeamSelectionInPython.py (old db_to_numpy.py) => located in the 5gm-data Github project, it performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other data structures and signal processing can be obtained
+3)  convert5gmv1ForBeamSelectionInPython.py => located in the 5gm-data Github project (you should clone 5gm-data), it performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other data structures and signal processing can be obtained
 
-4) deep_ann_classifier.py => located in the 5gm-beam-selection project (https://github.com/lasseufpa/5gm-beam-selection), it is an example of application that uses data organized as a npz (numPy arrays) binary file.
+4) deep_ann_classifier.py => located in the [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection) project, which should be cloned, it is an example of application that uses data organized as a npz (numPy arrays) binary file.
 
 # Getting started: Installation
 
-This assumes the steps required for all 4 stages in the process, including running the ray-tracing and traffic simulators. As mentioned, one can simply use the provided datasets.
+This assumes the steps required for all 4 stages in the process, including running the ray-tracing and traffic simulators.  Basically, one needs to clone the Github projects: 5gm-rwi-simulation (for stage 1 and 2), 5gm-data (for stage 3) and an application such as 5gm-beam-selection, which is an example of stage 4. As mentioned, one may simply use the provided [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
 
 All the configuration was tested on OS X 10.13.2 and ArchLinux with Kernel 4. But if the dependencies are installed on Windows it should also work. The easiest way on Windows is to have Windows 10 and install the "Linux subsystem" that Microsoft provides (instructions at https://docs.microsoft.com/en-us/windows/wsl/install-win10). In this case, to have access to files in both systems (Windows and its Linux subsystem), when creating files on "Linux", use the Windows file system (for example: /mnt/c or /mnt/d on Linux for C:\ and D:\ on Windows, respectively).
 
@@ -44,9 +44,9 @@ mkvirtualenv -p python3 insite
 workon insite
 ```
 
-Download and install the project rwisimulation
+Download and install the project 5gm-rwi-simulation
 
-To create the database to run the experiment clone the following project: [rwisimulation](https://github.com/lasseufpa/5gm-rwi-simulation). The following commands can be issued:
+To create the database to run the experiment clone the following project: [5gm-rwi-simulation](https://github.com/lasseufpa/5gm-rwi-simulation). The following commands can be issued:
 
 ```bash
 # Choose a folder and cd to that folder, which is assumed here to be /home/myname
@@ -113,13 +113,15 @@ PYTHONPATH=$(pwd)/example_working:$PYTHONPATH python todb.py
 The database can then be used to further process the data, and generate a binary NumPy file for example. The script `convert5gmv1ForBeamSelectionInPython.py` is an example of exhaustively reading almost all the data in the database and saving it to a binary file. It works as a reference for accessing the data. Another useful description of the database is obtained by reading `save5gmdata.py`.
 
 ```bash
+git clone https://github.com/lasseufpa/5gm-data.git
 cd 5gm-data
 python convert5gmv1ForBeamSelectionInPython.py
 ```
+You may need to edit convert5gmv1ForBeamSelectionInPython.py in order to inform where the input 5GMdata database previously obtained is located.
 
 ## Stage 4: Running the code of a machine learning application
 
-Assuming you have the correct data file(s), to train an example classifier clone [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection), then cd to classification and execute `deep_ann_classifier.py`.
+Assuming you have the correct data file(s), to train an example classifier clone [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection), then cd to the `classification` folder and execute `python deep_ann_classifier.py`.
 
 # Cheatsheet
 
