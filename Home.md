@@ -1,0 +1,186 @@
+# Basic information
+
+The main reference is "5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning", Aldebaro Klautau, Pedro Batista, Nuria Gonzalez-Prelcic, Yuyang Wang and Robert W. Heath Jr, ITA'2018 (available at http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf).
+
+In the rwi-simulation Python module, the 3 main scripts are:
+
+1) simulation.py => repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite
+
+2)  todb.py => Converts from raw data to a database (builds a dataset with 5GMdata)
+
+3)  db_to_numpy.py => Performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other post-processing and 
+ signal processing can be included.
+
+# GitLab
+
+Be sure to setup a [GitLab SSH key](https://gitlab.lasse.ufpa.br/profile/keys), and have it configured in the environment you are using. It is mandatory to use SSH keys because dependencies management (private).
+
+# Getting started: Installation
+
+All the configuration was tested on OS X 10.13.2 and ArchLinux with Kernel 4. But if the dependencies are installed on Windows it should also work. The easiest way on Windows is to have Windows 10 and install the "Linux subsystem" that Microsoft provides (instructions at https://docs.microsoft.com/en-us/windows/wsl/install-win10). In this case, to have access to files in both systems (Windows and its Linux subsystem), when creating files on "Linux", use the Windows file system (for example: /mnt/c or /mnt/d on Linux for C:\ and D:\ on Windows, respectively).
+
+It is assumed that Python 3 is used. You can see if Python is installed issuing the command `python` or `python3`. You will also need pip (or pip3, which can be installed with `sudo apt install python3-pip` for example).
+
+It is advised to run the commands bellow inside a Python virtualenv. See [virtualenvwrapper install](https://virtualenvwrapper.readthedocs.io/en/latest/install.html) for installation. If you will not be using virtualenvwrapper you can skip the next commands session.
+
+```bash
+# create a virtualenv to work on
+mkvirtualenv -p python3 insite
+# if you close the terminal run the command below to get back into the virtualenv
+workon insite
+```
+
+Download and install the project rwisimulation
+
+To create the database to run the experiment clone the following project: [rwisimulation](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation). The following commands can be issued:
+
+```bash
+# Choose a folder and cd to that folder, which is assumed here to be /home/myname
+cd /home/myname
+git clone https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation
+cd rwi-simulation
+```
+
+Now you can choose the branch or work with the main one. The current latest version is episode:
+```bash
+# The latest version is in branch episode, if you need it do
+git checkout episode
+```
+
+To install the rwi-simulation issue the following command. rwi-simulation mandatory dependencies (such as rwi-parsing) will be automatically installed in your virtual environment (e.g., at folder /home/myname/.environments/insite/lib/python3.5/site-packages/) see additional details in the cheatsheet in the bottom of this page:
+```bash
+python setup.py install
+```
+Recall that in case you are using both Windows 10 and Linux (subsystem), you need to issue the previous command on the system that you will use to execute the code.
+
+Some users may want to simply invoke InSite and, in this case, the following dependencies are not needed. But for a complete install, that enables you to organize all data in a TFRecord or database, issue:
+```bash
+# if you want to generate the TFRecord or the database, install the optional dependencies
+pip install tensorflow Shapely sqlalchemy
+```
+
+For flexibility on dealing with mobility of users (cars, etc.), the open source SUMO is needed. Its installation instructions are provided at http://www.sumo.dlr.de/userdoc/Installing.html
+
+```bash
+# for Ubuntu
+sudo add-apt-repository ppa:sumo/stable
+sudo apt-get update
+sudo apt-get install sumo-tools
+```
+To check the installation, you can try to invoke sumo from command line (on Windows, the executable is sumo.exe and sumo on Linux). For other command line applications in Sumo's package, seee http://www.sumo.dlr.de/userdoc/Basics/Using_the_Command_Line_Applications.html
+
+# After Installation: Running
+
+To run the simulation, a config file is needed, an example one is provided in rwisimulation's "example_working" folder. Take a look at it and configure for using your paths.
+
+```bash
+cd example_working
+more config.py
+```
+
+Use your favorite (ASCII) text editor (notepad, vi, etc.) to edit config.py. Make sure the `wibach_bin` variable in `config.py` matches your InSite paths and similar things.
+Once you configure the paths and how you want to run the simulation, execute `rwi-simulation` with the following (or similar) commands:
+```bash
+# assuming you are inside the `example_working` directory, set PYTHONPATH so `config.py` can be found
+# Find your SUMO's tools folder and also add it to PYTHONPATH
+PYTHONPATH=$(pwd):/usr/share/sumo/tools/:$PYTHONPATH rwi-simulation
+```
+
+The command below is doing two things: updating the PYTHONPATH environment variable such that the current folder (obtained with the pwd command) is the first in the path and invoking the "executable" rwi-simulation, which is located for example at 
+ /home/myname/.environments/insite/bin/rwi-simulation (this is a Python strategy).
+
+When finished the results can be stored in an SQLite database (`episodedata.db`) using the command:
+```bash
+cd ../
+PYTHONPATH=$(pwd)/example_working:$PYTHONPATH python todb.py
+```
+
+The database can then be used to further process the data, and generate a binary NumPy file for example. The script `db_to_numpy.py` is an exhaustive example of reading almost all the data in the database and saving it to a binary file, it is the main reference for accessing the data. Another useful description of the database is available reading the code in `save5gmdata.py`.
+
+```bash
+python db_to_numpy.py
+```
+
+OUTDATED, more info on ML with @1176325.
+To train an example classifier clone and run [vn-mimo-dnn](https://gitlab.lasse.ufpa.br/software/python-machine-learning/vn-mimo-dnn).
+
+```bash
+git clone https://gitlab.lasse.ufpa.br/software/python-machine-learning/vn-mimo-dnn
+# just and example of parsing the TFRecrod file
+PYTHONPATH=$(pwd):$PYTHONPATH python vn-mimo-dnn/inputprocessing.py
+# train the classifier
+PYTHONPATH=$(pwd):$PYTHONPATH python vn-mimo-dnn/classifier.py
+```
+
+# Database files already available
+
+Generated with bug usage of [calcrxpower](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/master/rwisimulation/calcrxpower.py), was using degree angles when radians should be used, also we are not sure on the cos/sin of azimuth and elevation angle.
+
+* From Jan 27-28 weekend: [TFRecord](https://owncloud.lasseufpa.org/s/lEe4g4WyKgTv0GC)
+* From Jan 27-30 (include the previous): [TFRecord](https://owncloud.lasseufpa.org/s/4j0FPsz0Vlsv4e5)
+* From Jan 27-31 (include the previous): [TFRecord](https://owncloud.lasseufpa.org/s/t3SoD7zdOZmfXw6) [NPZ](https://owncloud.lasseufpa.org/s/TYhK2lZBz29NNoC)
+
+Simulation with all generated files, so the TFRecord can be recalculated: [rwi-simulation-31012018-full.zip](https://owncloud.lasseufpa.org/s/R1JZaCgebIUjjD8)
+
+* [NPZ](https://owncloud.lasseufpa.org/s/N9mA3BcLgKBi1s8) with the angles of the best path, departure and arrival.
+* [NPZ](https://owncloud.lasseufpa.org/s/N7OjJtMD68LnYgK) correctly using calcrxpower `antenna_number = 4`
+* [NPZ](https://owncloud.lasseufpa.org/s/swflG2qOTYno9qs) correctly using calcrxpower with `antenna_number = 6`
+* [NPZ](https://owncloud.lasseufpa.org/s/8OgxnQJm0p3YLox) correctly using calcrxpower with `antenna_number = 6` and with "full paths"
+* [NPZ](https://owncloud.lasseufpa.org/s/EqTo8y3f2YFBEDm) excluding LOS correctly using calcrxpower with `antenna_number = 6` and with "full paths"
+
+# Episodes
+
+* [NPZ](https://owncloud.lasseufpa.org/s/icxWClw9sETc7fL) one episode
+
+# New format
+
+[episodedata.db](https://owncloud.lasseufpa.org/s/neWGvGi7jEDfI1v) to read with [db_to_numpy.py](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/episode/db_to_numpy.py) was generated using [todb.py](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/episode/todb.py) with [allresults-09022017.zip](https://owncloud.lasseufpa.org/s/1FKH6atsiEC0vhk) as input.
+
+# Cheatsheet
+
+## Update all projects
+
+```bash
+cd rwi-simulation/
+git pull
+python setup.py install
+pip install --upgrade git+https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-parsing@master#egg=rwiparsing
+pip install --upgrade git+https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-3d-modeling@master#egg=rwimodeling
+```
+
+## See installed packages
+
+Mandatory dependencies where automatically installed in your systems, to see them you could type `pip freeze` and to see where they were installed `pip show` can be used.
+
+```bash
+$ pip show rwiparsing
+Name: rwiparsing
+Version: 1.0
+Summary: Parsing of Remcom Wireless InSite .p2m files
+Home-page: https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-parsing
+Author: LASSE
+Author-email: pedosb@gmail.com
+License: UNKNOWN
+Location: /Users/psb/.virtualenvs/intellij/lib/python3.6/site-packages
+Requires:
+```
+
+## Update an "automatically" installed dependencies
+
+As an example, rwi-parsing was automatically installed, if you want to modify it, you can obtain the source code from GitLab, modify it and then install the new version.
+
+```bash
+git clone https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-parsing
+cd rwi-parsing
+# do your changes and then install with your modifications
+python setup.py install
+```
+
+Sometimes if I think that a file/pakcage is not being overwritten I remove it and then install it again. To uninstall I use `pip show` to see where it is installed "Location:" and remove the folder.
+
+## See from where a Python module is being imported
+
+```python
+import rwiparsing
+inspect.getsourcefile(rwiparsing)
+```
