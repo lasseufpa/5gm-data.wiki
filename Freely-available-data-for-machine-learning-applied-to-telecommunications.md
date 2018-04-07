@@ -2,15 +2,23 @@
 
 If you use any data or code, please cite: "5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning", Aldebaro Klautau, Pedro Batista, Nuria Gonzalez-Prelcic, Yuyang Wang and Robert W. Heath Jr, ITA'2018 (available at http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf).
 
-# Database files already available
+# 5GMdata as a SQLlite database (outputs of Stage 2)
 
-OUTDATED: need to correct
+## 5GMdata with mmWave (60 GHz) simulated channel data in a V2I setup (see reference)
 
-Generated with bug usage of [calcrxpower](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/master/rwisimulation/calcrxpower.py), was using degree angles when radians should be used, also we are not sure on the cos/sin of azimuth and elevation angle.
+Upload date: Feb. 02, 2018. Name: 
 
-* From Jan 27-28 weekend: [TFRecord](https://owncloud.lasseufpa.org/s/lEe4g4WyKgTv0GC)
-* From Jan 27-30 (include the previous): [TFRecord](https://owncloud.lasseufpa.org/s/4j0FPsz0Vlsv4e5)
-* From Jan 27-31 (include the previous): [TFRecord](https://owncloud.lasseufpa.org/s/t3SoD7zdOZmfXw6) [NPZ](https://owncloud.lasseufpa.org/s/TYhK2lZBz29NNoC)
+This dataset corresponds to 116 episodes with 50 scenes each. The sampling time (interval among scenes in an episode) was 100 ms. There is 1 transmitter (at the RSU) and up to 10 receivers (on top of cars) per scene. 
+
+# 5GMdata as files friendly to machine learning tools (outputs of Stage 3)
+
+[episodedata.db](https://owncloud.lasseufpa.org/s/neWGvGi7jEDfI1v) to read with [db_to_numpy.py](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/episode/db_to_numpy.py) was generated using [todb.py](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/episode/todb.py) with 
+
+# Raw data from ray-tracing (Remcom Wireless Insite) simulations
+
+[allresults-09022017.zip](https://owncloud.lasseufpa.org/s/1FKH6atsiEC0vhk) as input.
+
+# Research databases (outdated or not organized)
 
 Simulation with all generated files, so the TFRecord can be recalculated: [rwi-simulation-31012018-full.zip](https://owncloud.lasseufpa.org/s/R1JZaCgebIUjjD8)
 
@@ -23,8 +31,3 @@ Simulation with all generated files, so the TFRecord can be recalculated: [rwi-s
 # Episodes
 
 * [NPZ](https://owncloud.lasseufpa.org/s/icxWClw9sETc7fL) one episode
-
-# New format
-
-[episodedata.db](https://owncloud.lasseufpa.org/s/neWGvGi7jEDfI1v) to read with [db_to_numpy.py](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/episode/db_to_numpy.py) was generated using [todb.py](https://gitlab.lasse.ufpa.br/software/python-machine-learning/rwi-simulation/blob/episode/todb.py) with [allresults-09022017.zip](https://owncloud.lasseufpa.org/s/1FKH6atsiEC0vhk) as input.
-
