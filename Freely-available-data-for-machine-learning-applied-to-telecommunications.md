@@ -20,6 +20,7 @@ Name: `urban_canyon_v2i_5gmv1_rays`. Creation date: Mar. 05, 2018.
 
 The urban_canyon_v2i_5gmv1_rays dataset was created from urban_cannyon_v2i.5gmv1 using [convert5gmv1ToChannels.py](https://github.com/lasseufpa/5gm-data/blob/master/convert5gmv1ToChannels.py). It basically has the information about the 25 rays for each Tx / Rx pair, such that one can e.g. estimate MIMO channels.
 The information in urban_cannyon_v2i_5gmv1_rays is split into 116 files, with one episode per file.
+When a receiver is not present in the analysis region, its data is NaN. In case all 116 episodes had 50 scenes with 10 valid receivers, the total number of valid Tx / Rx pairs (with a channel characterized by 25 rays) would be 116 x 50 x 10 = 58,000. But there are only 41,023 valid pairs in this dataset. The code [parse_urban_canyon_v2i_5gmv1_rays.m](https://github.com/lasseufpa/5gm-data/blob/master/matlab/parse_urban_canyon_v2i_5gmv1_rays.m) shows how to interpret the dataset.
 
 ### Version using HDF5 files (e.g., for Matlab):
 
