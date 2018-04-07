@@ -6,6 +6,17 @@ If you use any data or code, please cite: "5G MIMO Data for Machine Learning: Ap
 
 If just looking for the data, jump to [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
 
-# Information about software related to 5GMdata
+# Software and tutorial on 5GMdata
 
 Go [here](https://github.com/lasseufpa/5gm-data/wiki/Code-organization-and-installation).
+
+# Other datasets for machine learning in telecommunications
+
+https://www.nist.gov/ctl/5g-mmwave-channel-model-alliance
+
+https://www.deepsig.io/datasets
+
+https://www.lasse.ufpa.br/UFPAtelecom/
+
+https://github.com/gnuradio/SigMF#contributing (Metadata format)
+
