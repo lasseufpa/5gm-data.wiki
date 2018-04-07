@@ -1,14 +1,16 @@
 # Reference
 
-If you use any data or code, please cite: "5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning", Aldebaro Klautau, Pedro Batista, Nuria Gonzalez-Prelcic, Yuyang Wang and Robert W. Heath Jr, ITA'2018 (available at http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf).
+If you use any data or code, please cite:
+
+[1] "5G MIMO Data for Machine Learning: Application to Beam-Selection using Deep Learning", Aldebaro Klautau, Pedro Batista, Nuria Gonzalez-Prelcic, Yuyang Wang and Robert W. Heath Jr, ITA'2018 (available at http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf).
 
 # 5GMdata as a SQLlite database (outputs of Stage 2)
 
 ## 5GMdata with mmWave (60 GHz) simulated channel data in a V2I setup (see reference)
 
-Upload date: Feb. 02, 2018. Name: 
+Name: urban_cannyon_v2i.5gmv1 [download here](https://owncloud.lasseufpa.org/s/wLCtqEYwHiSqMU1). Creation date: Feb. 02, 2018. 
 
-This dataset corresponds to 116 episodes with 50 scenes each. The sampling time (interval among scenes in an episode) was 100 ms. There is 1 transmitter (at the RSU) and up to 10 receivers (on top of cars) per scene. 
+This dataset (see [1]) corresponds to 116 episodes with 50 scenes each. The sampling time (interval among scenes in an episode) was 100 ms. There is 1 transmitter (at the RSU) and up to 10 receivers (on top of cars) per scene. Rename it to episodedata.db to run the 5gm-data scripts without major modifications. This file was created with script [todb.py](https://github.com/lasseufpa/5gm-rwi-simulation/blob/master/todb.py) and can be interpreted, e.g., with [convert5gmv1ToChannels.py](https://github.com/lasseufpa/5gm-data/blob/master/convert5gmv1ToChannels.py).
 
 # 5GMdata as files friendly to machine learning tools (outputs of Stage 3)
 
