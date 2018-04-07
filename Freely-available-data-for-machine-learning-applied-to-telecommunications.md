@@ -21,9 +21,13 @@ Name: `urban_canyon_v2i_5gmv1_rays`. Creation date: Mar. 05, 2018.
 The urban_canyon_v2i_5gmv1_rays dataset was created from urban_cannyon_v2i.5gmv1 using [convert5gmv1ToChannels.py](https://github.com/lasseufpa/5gm-data/blob/master/convert5gmv1ToChannels.py). It basically has the information about the 25 rays for each Tx / Rx pair, such that one can e.g. estimate MIMO channels.
 The information in urban_cannyon_v2i_5gmv1_rays is split into 116 files, with one episode per file.
 
-### Version using HDF5 files (e.g., for Matlab): `urban_canyon_v2i_5gmv1_rays.hdf5.zip` [download here] (https://owncloud.lasseufpa.org/s/wLCtqEYwHiSqMU1)
+### Version using HDF5 files (e.g., for Matlab):
 
-### Version using NPZ files (numPy arrays) for Python: `urban_canyon_v2i_5gmv1_rays.npz.zip` [download here] (https://owncloud.lasseufpa.org/s/wLCtqEYwHiSqMU1)
+`urban_canyon_v2i_5gmv1_rays.hdf5.zip` [download here](https://owncloud.lasseufpa.org/s/wLCtqEYwHiSqMU1)
+
+### Version using NPZ files (numPy arrays) for Python:
+
+`urban_canyon_v2i_5gmv1_rays.npz.zip` [download here](https://owncloud.lasseufpa.org/s/wLCtqEYwHiSqMU1)
 
 # Raw data from ray-tracing (Remcom Wireless Insite) simulations
 
