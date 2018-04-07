@@ -38,10 +38,25 @@ PYTHONPATH=$(pwd)/example:/usr/share/sumo/tools/:$PYTHONPATH rwi-simulation
 ```
 The PYTHONPATH above is informing where config.py can be found and rwi-simulation will execute simulation.py.
 
-2) Stage 2: Make sure you indicate in config.py the variable `results_dir` that should indicate the folder in which the RT simulator wrote the results. Then run:
+2) Stage 2: In case you skipped the previous step, make sure you edit example/config.py and set the variable `results_dir` to indicate the folder in which the RT simulator results can be found. Then run:
 ```
 PYTHONPATH=$(pwd)/example:$PYTHONPATH python todb.py
 ```
+This script will generate the file episodedata.db. If you have simulation results in different folders, you can repeatedly run the todb.py script and it will add the new data to episodedata.db (it will not overwrite, but be careful to avoid including the same data twice informing a folder that was already incorporated).
+
+3) Stage 3: Having the episodedata.db file, execute the post-processing to create files that can be easily used by machine learning software.
+```
+#assuming it is in the 5gm-rwi-simulation folder, move the episodedata.db to folder 5gm-data
+mv episodedata.db ../5gm-data
+cd ../5gm-data
+python convert5gmv1ForBeamSelectionInPython.py
+```
+In case you want to use convert5gmv1ToChannels.py, first create its output folder:
+```
+mkdir insitedata
+python convert5gmv1ToChannels.py
+````
+Note that the scripts in this stage are not using the config.py file but declare in its first lines some information extracted from config.py.
 
 # Getting started: Installation
 
