@@ -17,15 +17,31 @@ We provide code for executing all 4 stages, and also some of the generated datas
 # Summary of code organization
 
 All related projects start with prefix 5gm at Github. The scripts that concern interaction with Remcom Wireless Insite (RWI) are identified by the acronym rwi and are used in stage 1. For example, the 5gm-rwi-parsing project has code to automatically parse the output of a ray-tracing simulation. Note the name of the project at Github differs from the Python package name. For example, the project 5gm-rwi-parsing has the code for the Python package rwiparsing.
-To execute the whole process:
+In case you need to modify them, the main scripts are:
 
-1) simulation.py => located in the 5gm-rwi-simulation Github project (you should clone 5gm-rwi-simulation), it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before running it, make sure you edit the config.py and inform the correct path for key files
+1) simulation.py => located in the 5gm-rwi-simulation Github project (you should clone 5gm-rwi-simulation), it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before using it, make sure you edit the config.py and inform the correct path for key files
 
 2)  todb.py => also located in the 5gm-rwi-simulation Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
 
 3)  convert5gmv1ForBeamSelectionInPython.py => located in the 5gm-data Github project (you should clone 5gm-data), it performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other data structures and signal processing can be obtained
 
 4) deep_ann_classifier.py => located in the [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection) project, which should be cloned, it is an example of application that uses data organized as a npz (numPy arrays) binary file.
+
+# Getting started: Running the code
+
+0) If using a virtual environment, use `workon` to enable it. Go to the folder where 5gm-data and 5gm-rwi-simulation were installed. For details about installation, see next section. It is assumed below that the SUMO executable can be found at /usr/share/sumo/tools/
+
+1) Stage 1: Edit config.py in folder rwi-simulation/example and run:
+```
+cd 5gm-rwi-simulation
+PYTHONPATH=$(pwd)/example:/usr/share/sumo/tools/:$PYTHONPATH rwi-simulation
+```
+The PYTHONPATH above is informing where config.py can be found and rwi-simulation will execute simulation.py.
+
+2) Stage 2: Make sure you indicate in config.py the variable `results_dir` that should indicate the folder in which the RT simulator wrote the results. Then run:
+```
+PYTHONPATH=$(pwd)/example:$PYTHONPATH python todb.py
+```
 
 # Getting started: Installation
 
