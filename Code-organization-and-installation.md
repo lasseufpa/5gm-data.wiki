@@ -205,7 +205,7 @@ Assuming you have the correct data file(s), to train an example classifier clone
 
 When installing 5gm-data, mandatory dependencies are automatically installed in your system. To see them, one can type `pip freeze`. If there are many files, use grep to filter. For example, to see all rwi packages: `pip freeze | grep rwi`.
 
-## To see where a specific package was installed: `pip show`:
+## To see where a specific package was installed `pip show`:
 
 Example:
 ```bash
