@@ -242,6 +242,7 @@ Sometimes if I think that a file/package is not being properly overwritten, I re
 ## See inside Python from where a given Python module is being imported:
 
 ```python
+import inspect
 import rwiparsing
 inspect.getsourcefile(rwiparsing)
 ```
