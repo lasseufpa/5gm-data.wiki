@@ -201,6 +201,16 @@ Assuming you have the correct data file(s), to train an example classifier clone
 
 # Cheatsheet
 
+## Update all projects
+ 	 
+```bash
+cd 5gm-rwi-simulation/
+git pull
+python setup.py install
+pip install --upgrade git+https://github.com/lasseufpa/5gm-rwi-parsing@master#egg=rwiparsing
+pip install --upgrade git+https://github.com/lasseufpa/5gm-rwi-3d-modeling@master#egg=rwimodeling
+```
+
 ## See what packages are installed
 
 When installing 5gm-data, mandatory dependencies are automatically installed in your system. To see them, one can type `pip freeze`. If there are many files, use grep to filter. For example, to see all rwi packages: `pip freeze | grep rwi`.
