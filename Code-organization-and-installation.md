@@ -67,7 +67,7 @@ Linux is assumed.
 ```bash
 # If you have a Python virtual environment use workon to enable it
 # Install all used packages
-pip install Shapely sqlalchemy h5py tensorflow
+pip install Shapely sqlalchemy h5py tensorflow scipy
 # Choose a folder and cd to that folder, which is assumed here to be /home/myname
 cd /home/myname
 git clone https://github.com/lasseufpa/5gm-rwi-simulation
