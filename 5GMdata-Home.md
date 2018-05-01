@@ -6,8 +6,9 @@ Bibtex entry:
 @inproceedings{Klautau18,
   author    = {Aldebaro Klautau and Pedro Batista and Nuria Gonzalez-Prelcic and Yuyang Wang and Robert W. Heath Jr.},
   title     = {{5G} {MIMO} Data for Machine Learning: Application to Beam-Selection using Deep Learning},
-  booktitle = {2018 Information Theory and Applications Workshop, San Diego},
+  booktitle = {Proc. Information Theory and Applications Workshop (ITA)},
   pages     = {1--1},
+  month     = feb,
   year      = {2018},
   url       = {http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf}
 }
