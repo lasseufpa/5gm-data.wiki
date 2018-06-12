@@ -17,7 +17,7 @@ We provide code for executing all 4 stages, and also some of the generated datas
 # Summary of code organization
 
 All related projects start with prefix 5gm at Github. The scripts that concern interaction with Remcom Wireless Insite (RWI) are identified by the acronym rwi and are used in stage 1. For example, the 5gm-rwi-parsing project has code to automatically parse the output of a ray-tracing simulation. Note the name of the project at Github differs from the Python package name. For example, the project 5gm-rwi-parsing has the code for the Python package rwiparsing.
-In case you need to modify them, the main scripts are:
+In case you need to modify a software in one of these packages, note that the main scripts are:
 
 1) simulation.py => located in the 5gm-rwi-simulation Github project (you should clone 5gm-rwi-simulation), it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before using it, make sure you edit the config.py and inform the correct path for key files
 
