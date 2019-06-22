@@ -43,7 +43,7 @@ The information in urban_cannyon_v2i_5gmv1_rays is split into 116 files, with on
 
 # Raw data from ray-tracing (Remcom Wireless Insite) simulations
 
-Some of the ray-tracing simulators outputs (the .p2m output files, etc.) corresponding to urban_cannyon_v2i.5gmv1 are available here: [allresults-09022017.zip](https://owncloud.lasseufpa.org/s/1FKH6atsiEC0vhk). **this link will be fixed soon**
+Some of the ray-tracing simulators outputs (the .p2m output files, etc.) corresponding to urban_cannyon_v2i.5gmv1 are available here: [allresults-09022017.zip](https://owncloud.lasseufpa.org/s/1FKH6atsiEC0vhk). **This link will be fixed soon**
 
 # Research databases (outdated or not organized)
 Other Datasets can be find [here](https://nextcloud.lasseufpa.org/s/y3ZFooEB3rnMLD7)
