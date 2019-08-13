@@ -23,9 +23,9 @@ In case you need to modify a software in one of these packages, note that the ma
 
 2)  todb.py => also located in the 5gm-rwi-simulation Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
 
-3) convert5gmv1ToInputPositionMatrices.py => Located in the 5gm-data Github project (you should clone 5gm-data), it performs post-processing of the data, generating .HDF5 and .NPZ files for mobile simulations
+3) collectFixedChannels.py => Located in the 5gm-rwi-simulation Github project (you should clone 5gm-rwi-simulation), it performs post-processing of the data, generating .HDF5 and .NPZ files for Fixed simulations
 
-4) convert5gmv1ToChannels.py => Located in the 5gm-data Github project (you should clone 5gm-data), it performs post-processing of the data, generating .HDF5 and .NPZ files for fixed simulations
+4) convert5gmv1ToChannels.py => Located in the 5gm-data Github project (you should clone 5gm-data), it performs post-processing of the data, generating .HDF5 and .NPZ files for Mobile simulations
 
 5)  convert5gmv1ForBeamSelectionInPython.py => located in the 5gm-data Github project (you should clone 5gm-data), it performs post-processing of the data, creating data structures that can be used for machine learning. Modifying this code, other data structures and signal processing can be obtained
 
@@ -179,7 +179,7 @@ python convert5gmv1ToInputPositionMatrices.py
 **Fixed Simulations**
 Move the simulation files to the folder of the project 5gm-rwi-simulation and use the command:
 ```
-python convert5gmv1ToChannels.py rt_results
+python collectFixedChannels.py rt_results
 ```
 
 will generate files in format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files)
