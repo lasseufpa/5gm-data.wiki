@@ -40,7 +40,7 @@ The information in urban_cannyon_v2i_5gmv1_rays is split into 116 files, with on
 
 ### Version using NPZ files (numPy arrays) for Python:
 
-`urban_canyon_v2i_5gmv1_rays.npz.zip` [Download here](https://nextcloud.lasseufpa.org/s/5jaerkazjycbrsC)
+`urban_canyon_v2i_5gmv1_rays.npz.zip` [Download here](https://nextcloud.lasseufpa.org/s/q9cBHHT3ZXM9A5K)
 
 # Raw data from ray-tracing (Remcom Wireless Insite) simulations
 
