@@ -188,8 +188,6 @@ To easily interpret this files, access: [Raymobtime](https://github.com/lasseufp
 
 ## Stage 3: Converting the database into a file suitable to machine learning packages such as Keras
 
-**work in progress**
-
 The database can then be used to further process the data, and generate a binary NumPy file for example. The script `convert5gmv1ForBeamSelectionInPython.py` is an example of exhaustively reading almost all the data in the database and saving it to a binary file. It works as a reference for accessing the data. Another useful description of the database is obtained by reading `save5gmdata.py`.
 
 ```bash
@@ -201,14 +199,7 @@ You may need to edit convert5gmv1ForBeamSelectionInPython.py in order to inform 
 
 ## Stage 4: Running the code of a machine learning application
 
-**Work in progress**
-
-## Classification
-Assuming you have the correct data file(s), to train an example classifier clone [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection), then cd to the `classification` folder and execute `python deep_ann_classifier.py`.
-
-## Regression
-Assuming you have the correct data file(s), to train an example classifier clone [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection), then cd to the `regression` folder and execute `python deep_convnet_regression.py `.
-
+Access: [Beam Selection](https://github.com/lasseufpa/5gm-beam-selection)
 # Cheatsheet
 
 ## Update all projects
