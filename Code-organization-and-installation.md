@@ -8,7 +8,7 @@ If **just** looking for the data, jump to [datasets](https://github.com/lasseufp
 
 # Machine learning 
 
-If **just** looking for the data, jump to [Beam selection](https://github.com/lasseufpa/5gm-beam-selection).
+If **just** looking for the machine learning codes, jump to [Beam selection](https://github.com/lasseufpa/5gm-beam-selection).
 
 # Basic information
 
