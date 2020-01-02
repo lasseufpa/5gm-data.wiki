@@ -4,7 +4,11 @@ If you use any data or code, please cite: "5G MIMO Data for Machine Learning: Ap
 
 # Available data
 
-If just looking for the data, jump to [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
+If ** just ** looking for the data, jump to [datasets](https://github.com/lasseufpa/5gm-data/wiki/Freely-available-data-for-machine-learning-applied-to-telecommunications).
+
+# Machine learning 
+
+If ** just ** looking for the data, jump to [Beam selection](https://github.com/lasseufpa/5gm-beam-selection).
 
 # Basic information
 
