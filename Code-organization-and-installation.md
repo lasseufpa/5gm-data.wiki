@@ -176,9 +176,9 @@ move the simulation files to the folder of the project 5gm-rwi-simulation and us
 cd 5gm-rwi-simulation
 python todb.py rt_results
 ```
-Move the (`episodedata.db`) to 5gm-data folder, in file convert5gmv1ToChannels.py, make sure you edit the variables "numScenesPerEpisode" and "fileNamePrefix", and use the command
+Move the (`episodedata.db`) to 5gm-data folder. In file convert5gmv1ToChannels.py, make sure you edit the variables "numScenesPerEpisode" and "fileNamePrefix", and use the command
 ```
-python convert5gmv1ToInputPositionMatrices.py
+python convert5gmv1ToChannels.py
 ```
 **Fixed Simulations**
 Move the simulation files to the folder of the project 5gm-rwi-simulation and use the command:
