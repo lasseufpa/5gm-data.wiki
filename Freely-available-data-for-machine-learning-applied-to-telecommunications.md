@@ -14,6 +14,11 @@ Bibtex entry:
   url       = {http://ita.ucsd.edu/workshop/18/files/paper/paper_3313.pdf}
 }
 ```
+# Research databases 
+Other Datasets can be [Downloaded here](https://nextcloud.lasseufpa.org/s/y3ZFooEB3rnMLD7)
+This directory contains a table with the specifications of the simulations, and figures of the scenarios colored by height.
+Code to interpret the HDF5: [Download here](https://github.com/lasseufpa/Raymobtime)
+
 # 5GMdata as SQLAlchemy/SQLite databases (outputs of Stage 2)
 
 ## urban_cannyon_v2i.5gmv1
@@ -45,8 +50,3 @@ The information in urban_cannyon_v2i_5gmv1_rays is split into 116 files, with on
 # Raw data from ray-tracing (Remcom Wireless Insite) simulations
 
 Some of the ray-tracing simulators outputs (the .p2m output files, etc.) corresponding to urban_cannyon_v2i.5gmv1 are available here: [allresults-09022017.zip](https://nextcloud.lasseufpa.org/s/JMyJ3fXbEjcepSf).
-
-# Research databases 
-Other Datasets can be [Downloaded here](https://nextcloud.lasseufpa.org/s/y3ZFooEB3rnMLD7)
-This directory contains a table with the specifications of the simulations, and figures of the scenarios colored by height.
-Code to interpret the HDF5: [Download here](https://github.com/lasseufpa/Raymobtime)
