@@ -17,7 +17,7 @@ Bibtex entry:
 # Research databases 
 Other Datasets can be [Downloaded here](https://nextcloud.lasseufpa.org/s/y3ZFooEB3rnMLD7)
 This directory contains a table with the specifications of the simulations, and figures of the scenarios colored by height.
-Code to interpret the HDF5: [Download here](https://github.com/lasseufpa/Raymobtime)
+Informations and code to interpret the HDF5: [Download here](https://github.com/lasseufpa/Raymobtime)
 
 # 5GMdata as SQLAlchemy/SQLite databases (outputs of Stage 2)
 
