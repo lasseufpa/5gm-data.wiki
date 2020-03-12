@@ -25,9 +25,9 @@ In case you need to modify a software in one of these packages, note that the ma
 
 1) simulation.py => located in the 5gm-rwi-simulation Github project (you should clone 5gm-rwi-simulation), it repeatedly calls the traffic simulator SUMO and ray-tracing tool InSite. Before using it, make sure you edit the config.py and inform the correct path for key files
 
-2)  todb.py => also located in the 5gm-rwi-simulation Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
+2)  todb.py => also located in the 5gm-data Github project, it converts from raw data to a database (organizes 5GMdata as a SQLAlchemy database)
 
-3) collectFixedChannels.py => Located in the 5gm-rwi-simulation Github project (you should clone 5gm-rwi-simulation), it performs post-processing of the data, generating .HDF5 and .NPZ files for Fixed simulations
+3) collectFixedChannels.py => Located in the 5gm-data Github project (you should clone 5gm-rwi-simulation), it performs post-processing of the data, generating .HDF5 and .NPZ files for Fixed simulations
 
 4) convert5gmv1ToChannels.py => Located in the 5gm-data Github project (you should clone 5gm-data), it performs post-processing of the data, generating .HDF5 and .NPZ files for Mobile simulations
 
@@ -35,7 +35,7 @@ In case you need to modify a software in one of these packages, note that the ma
 
 6) deep_ann_classifier.py => located in the [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection) project, which should be cloned, it is an example of application that uses data organized as a npz (numPy arrays) binary file.
 
-7) deep_convnet_regression.py => ocated in the [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection) project, which should be cloned, it is an example of application that uses data organized as a npz (numPy arrays) binary file.
+7) deep_convnet_regression.py => located in the [5gm-beam-selection](https://github.com/lasseufpa/5gm-beam-selection) project, which should be cloned, it is an example of application that uses data organized as a npz (numPy arrays) binary file.
 
 # Getting started: Installation
 
@@ -171,12 +171,12 @@ python -m rwisimulation.simulation -r
 
 **Mobile Simulations**
 The results of the ray-tracing & SUMO simulations can be stored in an SQLite database (`episodedata.db`). 
-move the simulation files to the folder of the project 5gm-rwi-simulation and use the command:
+move the simulation files to the folder of the project 5gm-data and use the command:
 ```bash
-cd 5gm-rwi-simulation
+cd 5gm-data
 python todb.py rt_results
 ```
-Move the (`episodedata.db`) to 5gm-data folder. In file convert5gmv1ToChannels.py, make sure you edit the variables "numScenesPerEpisode" and "fileNamePrefix", and use the command
+In file convert5gmv1ToChannels.py, make sure you edit the variables "numScenesPerEpisode" and "fileNamePrefix", and use the command
 ```
 python convert5gmv1ToChannels.py
 ```
