@@ -15,7 +15,7 @@ Bibtex entry:
 }
 ```
 # Research databases 
-Other Datasets can be [Downloaded here](https://nextcloud.lasseufpa.org/s/y3ZFooEB3rnMLD7)
+Read abou the datasets in [Raymobtime](https://www.lasse.ufpa.br/raymobtime/) Other Datasets can be [Downloaded here](https://nextcloud.lasseufpa.org/s/7FrX2883E4yorbB)
 This directory contains a table with the specifications of the simulations, and figures of the scenarios colored by height.
 Informations and code to interpret the HDF5: [Download here](https://github.com/lasseufpa/Raymobtime)
 
@@ -23,7 +23,7 @@ Informations and code to interpret the HDF5: [Download here](https://github.com/
 
 ## urban_cannyon_v2i.5gmv1
 
-Name: `urban_cannyon_v2i.5gmv1` [download here](https://nextcloud.lasseufpa.org/s/mLKHaxKAtjRMPaP). Creation date: Feb. 02, 2018.
+Name: `urban_cannyon_v2i.5gmv1` [download here](https://nextcloud.lasseufpa.org/s/PKYwAbg6BYFqFi3). Creation date: Feb. 02, 2018.
 
 # Information about dataset
 
@@ -41,12 +41,12 @@ The information in urban_cannyon_v2i_5gmv1_rays is split into 116 files, with on
 
 ### Version using HDF5 files (e.g., for Matlab):
 
-`urban_canyon_v2i_5gmv1_rays.hdf5.zip` [download here](https://nextcloud.lasseufpa.org/s/tFLoRGY777jbEow)
+`urban_canyon_v2i_5gmv1_rays.hdf5.zip` [download here](https://nextcloud.lasseufpa.org/s/AaZNkYzYQ9iypMQ)
 
 ### Version using NPZ files (numPy arrays) for Python:
 
-`urban_canyon_v2i_5gmv1_rays.npz.zip` [Download here](https://nextcloud.lasseufpa.org/s/q9cBHHT3ZXM9A5K)
+`urban_canyon_v2i_5gmv1_rays.npz.zip` [Download here](https://nextcloud.lasseufpa.org/s/DmPAPMNFHBWJBFs)
 
 # Raw data from ray-tracing (Remcom Wireless Insite) simulations
 
-Some of the ray-tracing simulators outputs (the .p2m output files, etc.) corresponding to urban_cannyon_v2i.5gmv1 are available here: [allresults-09022017.zip](https://nextcloud.lasseufpa.org/s/JMyJ3fXbEjcepSf).
+Some of the ray-tracing simulators outputs (the .p2m output files, etc.) corresponding to urban_cannyon_v2i.5gmv1 are available here: [allresults-09022017.zip](https://nextcloud.lasseufpa.org/s/TmRHM9FJtSkwtyZ).
