@@ -15,7 +15,7 @@ Bibtex entry:
 }
 ```
 # Research databases 
-Read abou the datasets in [Raymobtime](https://www.lasse.ufpa.br/raymobtime/) Other Datasets can be [Downloaded here](https://nextcloud.lasseufpa.org/s/7FrX2883E4yorbB)
+Read about the datasets in [Raymobtime](https://www.lasse.ufpa.br/raymobtime/) Other Datasets can be [Downloaded here](https://nextcloud.lasseufpa.org/s/7FrX2883E4yorbB)
 This directory contains a table with the specifications of the simulations, and figures of the scenarios colored by height.
 Informations and code to interpret the HDF5: [Download here](https://github.com/lasseufpa/Raymobtime)
 
