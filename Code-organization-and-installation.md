@@ -165,7 +165,7 @@ To run a new simulation we need edit the `config.py` file and check if the varia
 after this run the command:
 ```bash
 python -m rwisimulation.simulation -po
-python -m rwisimulation.simulation -r
+python -m rwisimulation.simulation -rj
 ```
 ## Stage 2: Organizing raw data into a 5GMdata database
 
