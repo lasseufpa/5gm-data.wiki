@@ -121,7 +121,7 @@ python setup.py install
 
 Some users may want to simply invoke InSite and, in this case, the following dependencies are not needed. But for a complete install, that enables you to run all scripts, issue:
 ```bash
-pip install Shapely sqlalchemy h5py tensorflow scipy numpy cheetah3 matplotlib
+pip3 install Shapely sqlalchemy h5py tensorflow scipy numpy cheetah3 matplotlib
 ```
 
 For flexibility on dealing with mobility of users (cars, etc.), the open source SUMO is needed. Its installation instructions are provided at http://www.sumo.dlr.de/userdoc/Installing.html
