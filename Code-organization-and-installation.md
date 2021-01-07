@@ -39,7 +39,7 @@ In case you need to modify a software in one of these packages, note that the ma
 
 # Getting started: Installation
 
-Linux is assumed.
+Linux and Python3 is assumed.
 
 ## Quick and dirty installation
 
@@ -51,11 +51,11 @@ pip install Shapely sqlalchemy h5py tensorflow scipy numpy cheetah3 matplotlib
 cd /home/myname
 git clone https://github.com/lasseufpa/5gm-rwi-simulation
 cd 5gm-rwi-simulation
-python setup.py install
+python3 setup.py install
 cd ..
 git clone https://github.com/lasseufpa/5gm-data
 cd 5gm-data
-python setup.py install
+python3 setup.py install
 ```
 
 After a successful installation, the folders 5gm-data and 5gm-rwi-simulation have been created at /home/myname and four Python packages installed. For example, if you use `pip freeze | grep rwi`, you should find:
@@ -98,7 +98,7 @@ cd 5gm-rwi-simulation
 
 After retrieving the code, to properly install 5gm-rwi-simulation and its dependencies in your computer, issue the following command:
 ```bash
-python setup.py install
+python3 setup.py install
 ```
 
 The setup.py script will automatically install 5gm-rwi-simulation mandatory dependencies (such as 5gm-rwi-parsing) in your virtual environment (e.g., at folder /home/myname/.environments/insite/lib/python3.5/site-packages/). See additional details in the cheatsheet in the bottom of this page.
@@ -114,7 +114,7 @@ Clone the following project: [5gm-data](https://github.com/lasseufpa/5gm-data) a
 cd /home/myname
 git clone https://github.com/lasseufpa/5gm-data
 cd 5gm-data
-python setup.py install
+python3 setup.py install
 ```
 
 ## Other packages and softwares
@@ -164,8 +164,8 @@ export PYTHONPATH=$PYTHONPATH:/usr/share/sumo/tools
 To run a new simulation we need edit the `config.py` file and check if the variable `base_insite_project_path` has the right path for the "insite base" folder. And the `sumo_cfg` variable has the right path for "sumo base" folder.
 after this run the command:
 ```bash
-python -m rwisimulation.simulation -po
-python -m rwisimulation.simulation -rj
+python3 -m rwisimulation.simulation -po
+python3 -m rwisimulation.simulation -rj
 ```
 ## Stage 2: Organizing raw data into a 5GMdata database
 
@@ -174,16 +174,16 @@ The results of the ray-tracing & SUMO simulations can be stored in an SQLite dat
 move the simulation files to the folder of the project 5gm-data and use the command:
 ```bash
 cd 5gm-data
-python todb.py rt_results
+python3 todb.py rt_results
 ```
 In file convert5gmv1ToChannels.py, make sure you edit the variables "numScenesPerEpisode" and "fileNamePrefix", and use the command
 ```
-python convert5gmv1ToChannels.py
+python3 convert5gmv1ToChannels.py
 ```
 **Fixed Simulations**
 Move the simulation files to the folder of the project 5gm-rwi-simulation and use the command:
 ```
-python collectFixedChannels.py rt_results
+python3 collectFixedChannels.py rt_results
 ```
 
 will generate files in format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files)
@@ -197,7 +197,7 @@ The database can then be used to further process the data, and generate a binary
 ```bash
 git clone https://github.com/lasseufpa/5gm-data.git
 cd 5gm-data
-python convert5gmv1ForBeamSelectionInPython.py
+python3 convert5gmv1ForBeamSelectionInPython.py
 ```
 You may need to edit convert5gmv1ForBeamSelectionInPython.py in order to inform where the input 5GMdata database previously obtained is located.
 
@@ -211,9 +211,9 @@ Access: [Beam Selection](https://github.com/lasseufpa/5gm-beam-selection)
 ```bash
 cd 5gm-rwi-simulation/
 git pull
-python setup.py install
-pip install --upgrade git+https://github.com/lasseufpa/5gm-rwi-parsing@master#egg=rwiparsing
-pip install --upgrade git+https://github.com/lasseufpa/5gm-rwi-3d-modeling@master#egg=rwimodeling
+python3 setup.py install
+pip3 install --upgrade git+https://github.com/lasseufpa/5gm-rwi-parsing@master#egg=rwiparsing
+pip3 install --upgrade git+https://github.com/lasseufpa/5gm-rwi-3d-modeling@master#egg=rwimodeling
 ```
 
 ## See what packages are installed
