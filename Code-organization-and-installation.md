@@ -181,6 +181,7 @@ In file convert5gmv1ToChannels.py, make sure you edit the variables "numScenesPe
 python3 convert5gmv1ToChannels.py
 ```
 **Fixed Simulations**
+
 Move the simulation files to the folder of the project 5gm-rwi-simulation and use the command:
 ```
 python3 collectFixedChannels.py rt_results
@@ -188,10 +189,12 @@ python3 collectFixedChannels.py rt_results
 will generate files in format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files)
 
 **V2V Simulations**
+
 Move the simulation files to the folder of the project 5gm-rwi-simulation, make sure to change the variables `numScenesPerEpisode`, `numTx`, `numRx` in `collectChannels_from_V2V.py` then use the command:
 ```
 python3 collectChannels_from_V2V.py rt_results output
 ```
+
 This will generate files in format convenient for Python (numPy arrays in a .npz file) and Matlab (hdf5 files)
 
 To easily interpret this files, access: [Raymobtime](https://github.com/lasseufpa/Raymobtime)
