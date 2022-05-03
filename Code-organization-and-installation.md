@@ -190,7 +190,7 @@ will generate files in format convenient for Python (numPy arrays in a .npz file
 
 **V2V Simulations**
 
-Move the simulation files to the folder of the project 5gm-rwi-simulation, make sure to change the variables `numScenesPerEpisode`, `numTx`, `numRx` in `collectChannels_from_V2V.py` then use the command:
+Move the simulation files from the folder of the project 5gm-rwi-simulation, make sure to change the variables `numScenesPerEpisode`, `numTx`, `numRx` in `collectChannels_from_V2V.py` then use the command:
 ```
 python3 collectChannels_from_V2V.py rt_results output
 ```
